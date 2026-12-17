@@ -1,0 +1,123 @@
+{
+  "_note": "Allowlists and patterns config. Owner of the patterns: Head: IT Security. Never put real client data or real values here: use sha256 hashes in allow_value_sha256 for one-off false positives.",
+  "rules": {
+    "sa_id": true,
+    "phone": true,
+    "email": true,
+    "bank_account": true,
+    "card": true,
+    "data_file": true
+  },
+  "email_allow_domains": [
+    "bridgewaiv.co.za",
+    "bridgewaiv.com",
+    "example.com",
+    "example.net",
+    "example.org",
+    "mzansidata.co.za",
+    "users.noreply.github.com"
+  ],
+  "email_allow_tlds": [
+    "test",
+    "example",
+    "invalid",
+    "localhost"
+  ],
+  "email_allow_addresses": [
+    "MDClients@jse.co.za",
+    "a@b.co",
+    "copyright@imf.org",
+    "larc-power-project@mail.nasa.gov",
+    "noreply@anthropic.com",
+    "permission@treasury.gov.za",
+    "webmaster@elections.org.za"
+  ],
+  "email_ignore_tlds": [
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "webp",
+    "avif",
+    "ico",
+    "css",
+    "js",
+    "ts",
+    "map",
+    "woff",
+    "woff2"
+  ],
+  "phone_allow_numbers": [],
+  "phone_placeholder_substrings": [
+    "000",
+    "555"
+  ],
+  "card_allow_numbers": [
+    "4111111111111111",
+    "4242424242424242",
+    "5555555555554444",
+    "5105105105105100"
+  ],
+  "allow_value_sha256": {
+    "sa_id": [
+      "627e9d1cd99407ce73c7e4188377b263d2b48346c577c11ba1f9fd264d9e5f89"
+    ]
+  },
+  "bank_keywords": [
+    "account",
+    "acc no",
+    "acc. no",
+    "acct",
+    "bank",
+    "fnb",
+    "absa",
+    "nedbank",
+    "standard bank",
+    "capitec",
+    "investec",
+    "tymebank",
+    "african bank",
+    "discovery bank",
+    "branch code"
+  ],
+  "bank_proximity_chars": 40,
+  "data_file_extensions": [
+    ".csv",
+    ".tsv",
+    ".xlsx",
+    ".json",
+    ".jsonl",
+    ".ndjson",
+    ".parquet",
+    ".sql"
+  ],
+  "data_file_max_rows": 50,
+  "parquet_min_bytes": 8192,
+  "ignore_dirs": [
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".terraform"
+  ],
+  "ignore_files": [
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "poetry.lock"
+  ],
+  "ignore_paths": [],
+  "max_file_bytes": 20000000,
+  "max_findings_printed": 200,
+  "_note_allow": "17 Dec 2026, Head: IT Security: own domains, test placeholder a@b.co, and published institutional addresses (role mailboxes) used as data sources or permissions in south-africa-data. Personal addresses never go here.",
+  "data_file_allow_paths": {
+    "bridgewaiv/south-africa-data": [
+      "*"
+    ],
+    "bridgewaiv/mzansidata-open-data": [
+      "*"
+    ]
+  }
+}
